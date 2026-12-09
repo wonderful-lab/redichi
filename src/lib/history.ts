@@ -8,7 +8,7 @@ export interface DayRecord {
 // 2026-12-09という形式の日付をキーにする
 export type History = Record<string, DayRecord>;
 
-const STORAGE_KEY = 'radio-taiso-hanko:history:v1';
+const STORAGE_KEY = 'redichi:history:v1';
 
 export function dateKey(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
