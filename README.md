@@ -62,15 +62,16 @@ npm run dev
 `npm run build` で出力される `dist` を、HTTPSで配信できる静的ホスティングに置きます。
 アセットは相対パスで参照するので、サブディレクトリに置いても動きます。
 
-Cloudflare Workersの静的アセットとして公開します。設定は `wrangler.jsonc` にあります。
+Cloudflare Pagesで公開します。公開先は `https://redichi.pages.dev` です。
 
 ```bash
-npx wrangler login
+npx wrangler@3 login
 npm run build
-npx wrangler deploy
+npx wrangler@3 pages deploy dist --project-name redichi --branch main
 ```
 
-公開先は `https://redichi.redichi.workers.dev` です。
+wrangler 4.172ではPagesのコマンドがWorkersのデプロイへ引き継がれて失敗するので、v3を使います。
+ダッシュボードでGitHubリポジトリを連携すると、pushするたびに自動で公開できます。その場合のビルドコマンドは `npm run build`、出力ディレクトリは `dist` です。
 
 ## 判定の仕組み
 
