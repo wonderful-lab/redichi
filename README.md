@@ -71,7 +71,7 @@ npx wrangler@3 pages deploy dist --project-name redichi --branch main
 ```
 
 wrangler 4.172ではPagesのコマンドがWorkersのデプロイへ引き継がれて失敗するので、v3を使います。
-ダッシュボードでGitHubリポジトリを連携すると、pushするたびに自動で公開できます。その場合のビルドコマンドは `npm run build`、出力ディレクトリは `dist` です。
+`main` へpushすると、`.github/workflows/release.yml` が型検査、lint、テスト、ビルドを行ってから公開します。リポジトリのSecretsに `CLOUDFLARE_API_TOKEN`（権限は Cloudflare Pages の Edit）と `CLOUDFLARE_ACCOUNT_ID` を登録しておく必要があります。
 
 ## 判定の仕組み
 
