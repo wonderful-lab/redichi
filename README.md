@@ -62,8 +62,11 @@ npm run dev
 `npm run build` で出力される `dist` を、HTTPSで配信できる静的ホスティングに置きます。
 アセットは相対パスで参照するので、サブディレクトリに置いても動きます。
 
-GitHub Pagesに公開するワークフローを `.github/workflows/deploy.yml` に置いています。
-リポジトリの Settings → Pages で、Source を GitHub Actions にすると、`main` へのpushで公開されます。
+Cloudflare Pagesで公開する場合は、ダッシュボードの Workers & Pages でこのリポジトリを連携し、次のように設定します。
+
+- ビルドコマンド: `npm run build`
+- 出力ディレクトリ: `dist`
+- 環境変数 `NODE_VERSION`: `22`
 
 ## 判定の仕組み
 
