@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.ai');
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* はんこカードの台紙に見立てた方眼 */
+  .paper-grid {
+    background-image: linear-gradient(rgb(29 40 64 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(29 40 64 / 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
